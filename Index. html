@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Match • Demo Project</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; background: #f7f7fb; color: #222; }
+    header { background: #ff4d6d; color: #fff; padding: 1.5rem; text-align: center; }
+    header p { margin: 0.5rem 0 0; font-size: 0.95rem; opacity: 0.95; }.container { max-width: 1100px; margin: auto; padding: 2rem 1rem; }
+
+.notice {
+  background: #fff3f6;
+  border-left: 5px solid #ff4d6d;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 1.2rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ffe3ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 0.8rem;
+}
+
+.card h3 { margin: 0.3rem 0; }
+.card p { font-size: 0.9rem; color: #555; }
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+}
+
+button:hover { background: #e63e5c; }
+
+.match-box {
+  margin-top: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💘 Valentine Match</h1>
+    <p>A professional demo matchmaking website (GitHub Pages project)</p>
+  </header>  <div class="container">
+    <div class="notice">
+      ⚠️ <strong>Important:</strong> This is a <strong>demo / portfolio project</strong>. Profiles and matches are fictional. 
+      No real accounts, dating, or chatting is implemented. This keeps the project safe and suitable for learning.
+    </div><h2>Discover Profiles</h2>
+<div class="cards" id="profileList"></div>
+
+<div class="match-box" id="matchBox">
+  <h2>🎉 It's a Match!</h2>
+  <p id="matchText"></p>
+  <p style="font-size:0.9rem; color:#666;">(In a real app, chat would be implemented using a secure backend.)</p>
+</div>
+
+  </div>  <footer>
+    Built with ❤️ as a GitHub Pages project • HTML, CSS & JavaScript only
+  </footer>  <script>
+    const profiles = [
+      { name: "Aarav", age: 19, bio: "Music lover & coffee addict ☕" },
+      { name: "Siya", age: 18, bio: "Books, art & long walks 📚" },
+      { name: "Rohan", age: 20, bio: "Tech geek who loves hackathons 💻" },
+      { name: "Ananya", age: 19, bio: "Photography & travel ✈️" }
+    ];
+
+    const profileList = document.getElementById("profileList");
+    const matchBox = document.getElementById("matchBox");
+    const matchText = document.getElementById("matchText");
+
+    profiles.forEach((p, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="avatar">💖</div>
+        <h3>${p.name}, ${p.age}</h3>
+        <p>${p.bio}</p>
+        <button onclick="matchWith('${p.name}')">Like</button>
+      `;
+      profileList.appendChild(card);
+    });
+
+    function matchWith(name) {
+      matchText.textContent = `You and ${name} liked each other. Start a conversation in your imagination 😄`;
+      matchBox.style.display = "block";
+      matchBox.scrollIntoView({ behavior: "smooth" });
+    }
+  </script></body>
+</html>
